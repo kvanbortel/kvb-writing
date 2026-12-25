@@ -42,7 +42,7 @@ export default function CharactersPage() {
             title={outOfNowhere.title}
             subtitle={outOfNowhere.genre}
             description="Meet Kate, Luko, and Nikolas: Three complex characters whose intertwined stories 
-            drive this fantasy tale of obsession, betrayal, and legacy."
+            drive this fantasy tale of obsession, paranoia, and legacy."
             footer={
               <>
                 <div className="flex items-center gap-2">
