@@ -76,12 +76,16 @@ export function Navigation() {
     }
   };
 
-  const openOnHover = (href: string) => {
+  // Only a mouse hovers. A tap also fires enter/leave events, and opening on those
+  // would make the tap's click close the submenu again.
+  const openOnHover = (e: React.PointerEvent, href: string) => {
+    if (e.pointerType !== 'mouse') return;
     cancelClose();
     setOpenDropdown(href);
   };
 
-  const closeOnHoverOut = () => {
+  const closeOnHoverOut = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
     cancelClose();
     closeTimer.current = setTimeout(() => setOpenDropdown(null), HOVER_CLOSE_DELAY_MS);
   };
@@ -159,8 +163,8 @@ export function Navigation() {
               {item.dropdown ? (
                 <div
                   className="relative flex items-center"
-                  onMouseEnter={() => openOnHover(item.href)}
-                  onMouseLeave={closeOnHoverOut}
+                  onPointerEnter={(e) => openOnHover(e, item.href)}
+                  onPointerLeave={closeOnHoverOut}
                   onBlur={(e) => handleDesktopBlur(e, item.href)}
                 >
                   <Link
@@ -177,12 +181,7 @@ export function Navigation() {
                     aria-expanded={expanded}
                     aria-controls={submenuId(item, 'desktop')}
                     aria-label={`${item.label} pages`}
-                    onClick={(e) => {
-                      // A mouse click arrives after hover already opened the list, so keep it
-                      // open; keyboard activation (detail === 0) toggles.
-                      if (e.detail === 0) toggleDropdown(item.href);
-                      else openOnHover(item.href);
-                    }}
+                    onClick={() => toggleDropdown(item.href)}
                   >
                     <ChevronDown
                       size={16}
