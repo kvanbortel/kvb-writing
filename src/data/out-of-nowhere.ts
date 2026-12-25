@@ -18,10 +18,16 @@ export const outOfNowhere = {
     started: "May 2024",
   },
 
-  developmentalEditing: {
-    currentChapter: 66,
+  developmentalEditingOne: {
+    currentChapter: 75,
     totalChapters: 66,
     started: "July 2025",
+  },
+
+  developmentalEditingTwo: {
+    currentChapter: 0,
+    totalChapters: 75,
+    started: "December 2026",
   },
 
   characters: [

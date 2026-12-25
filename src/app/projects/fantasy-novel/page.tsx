@@ -1,7 +1,8 @@
 import { Target, Calendar, BookOpen } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { ProgressSection } from '@/components/ProgressSection';
-import EditingNotes from '@/content/out-of-nowhere/developmental-editing.md';
+import EditingNotesOne from '@/content/out-of-nowhere/developmental-editing-one.md';
+import EditingNotesTwo from '@/content/out-of-nowhere/developmental-editing-two.md';
 import FirstDraftNotes from '@/content/out-of-nowhere/first-draft.md';
 import Overview from '@/content/out-of-nowhere/overview.md';
 import { outOfNowhere } from '@/data/out-of-nowhere';
@@ -27,7 +28,7 @@ export const metadata = pageMetadata({
  * @component
  */
 export default function FantasyNovelPage() {
-  const { firstDraft, developmentalEditing: editing } = outOfNowhere;
+  const { firstDraft, developmentalEditingOne: editingOne, developmentalEditingTwo: editingTwo } = outOfNowhere;
   const iconClass = "w-5 h-5 text-purple-500";
 
   return (
@@ -62,19 +63,35 @@ export default function FantasyNovelPage() {
         </ProgressSection>
 
         <ProgressSection
-          title="Developmental Editing"
+          title="Developmental Editing: Phase One"
           status="In Progress"
-          stat={`Chapter ${editing.currentChapter} of ${editing.totalChapters}`}
-          current={editing.currentChapter}
-          target={editing.totalChapters}
+          stat={`Chapter ${editingOne.currentChapter} of ${editingOne.totalChapters}`}
+          current={editingOne.currentChapter}
+          target={editingOne.totalChapters}
           unit="chapters"
           progressLabel="Editing progress through chapters"
           details={[
-            { icon: <BookOpen className={iconClass} />, label: "Total Chapters", value: editing.totalChapters },
-            { icon: <Calendar className={iconClass} />, label: "Started", value: editing.started },
+            { icon: <BookOpen className={iconClass} />, label: "Total Chapters (Originally)", value: editingOne.totalChapters },
+            { icon: <Calendar className={iconClass} />, label: "Started", value: editingOne.started },
           ]}
         >
-          <EditingNotes />
+          <EditingNotesOne />
+        </ProgressSection>
+
+        <ProgressSection
+          title="Developmental Editing: Phase Two"
+          status="In Progress"
+          stat={`Chapter ${editingTwo.currentChapter} of ${editingTwo.totalChapters}`}
+          current={editingTwo.currentChapter}
+          target={editingTwo.totalChapters}
+          unit="chapters"
+          progressLabel="Editing progress through chapters"
+          details={[
+            { icon: <BookOpen className={iconClass} />, label: "Total Chapters (Originally)", value: editingTwo.totalChapters },
+            { icon: <Calendar className={iconClass} />, label: "Started", value: editingTwo.started },
+          ]}
+        >
+          <EditingNotesTwo />
         </ProgressSection>
       </div>
     </main>
