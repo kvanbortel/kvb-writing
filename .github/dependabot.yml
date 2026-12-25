@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # npm packages (Next.js, React, Tailwind, ESLint, ...)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # One PR for all minor/patch bumps; major versions still get their own PRs
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    open-pull-requests-limit: 5
+
+  # Actions used in .github/workflows (checkout, setup-node, deploy-pages, ...)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
