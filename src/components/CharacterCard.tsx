@@ -6,6 +6,8 @@ interface CharacterCardProps {
   description: string;
   imageSrc: string;
   imageAlt: string;
+  /** Load the image eagerly. Set only for the first card on the page. */
+  preload?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export function CharacterCard({
   description,
   imageSrc,
   imageAlt,
+  preload = false,
 }: CharacterCardProps) {
   return (
     <article className="relative">
@@ -34,13 +37,14 @@ export function CharacterCard({
             src={imageSrc}
             alt={imageAlt}
             fill
+            sizes="(min-width: 768px) 400px, 100vw"
             className="object-cover"
-            priority
+            preload={preload}
           />
         </div>
         <div className="space-y-6 order-1 md:order-2">
           <div className="space-y-2">
-            <h3 className="text-3xl font-medium text-purple-600 dark:text-purple-400">{name}</h3>
+            <h2 className="text-3xl font-medium text-purple-600 dark:text-purple-400">{name}</h2>
             <span className="inline-block px-4 py-1 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 rounded-full text-sm">
               {role}
             </span>

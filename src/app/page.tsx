@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Send } from 'lucide-react';
+import { DEFAULT_DESCRIPTION, pageMetadata } from '@/lib/metadata';
+
+export const metadata = pageMetadata({ description: DEFAULT_DESCRIPTION, path: '/' });
 
 /**
  * Home Page Component
@@ -14,7 +17,7 @@ import { Send } from 'lucide-react';
  */
 export default function Home() {
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-64px)] p-8 sm:p-20 font-[family-name:var(--font-geist-sans)]">
+    <div className="flex items-center justify-center min-h-[calc(100vh-64px)] p-8 sm:p-20">
       <main className="max-w-4xl w-full mx-auto" role="main" aria-labelledby="main-heading">
         <div className="space-y-12">
           <div className="space-y-6">

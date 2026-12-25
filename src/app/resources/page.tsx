@@ -1,14 +1,12 @@
 import { ResourceCard } from "@/components/ResourceCard";
-import type { Metadata } from "next";
+import { PageHeader } from "@/components/PageHeader";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Writing Resources",
   description: "A curated collection of writing tools and resources, from thesauri to name generators, that help shape my creative process.",
-  openGraph: {
-    title: "Writing Resources | Kayla Writes",
-    description: "A curated collection of writing tools and resources, from thesauri to name generators, that help shape my creative process.",
-  }
-};
+  path: "/resources",
+});
 
 /**
  * Resources Page Component
@@ -71,15 +69,15 @@ export default function ResourcesPage() {
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-12">
-      <div className="mb-12 space-y-4">
-        <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-          Writing Resources
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
-          Discover some of my favorite writing tools. From finding the perfect word to naming characters,
-          these resources are valuable for my creative process, and perhaps you&apos;ll find them useful too.
-        </p>
-      </div>
+      <PageHeader
+        title="Writing Resources"
+        description={
+          <>
+            Discover some of my favorite writing tools. From finding the perfect word to naming characters,
+            these resources are valuable for my creative process, and perhaps you&apos;ll find them useful too.
+          </>
+        }
+      />
 
       <section className="mb-12" aria-labelledby="thesauri-heading">
         <h2 id="thesauri-heading" className="text-2xl font-semibold mb-6">Thesauri & Word Tools</h2>

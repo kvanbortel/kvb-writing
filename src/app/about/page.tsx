@@ -1,14 +1,13 @@
 import Image from 'next/image';
-import type { Metadata } from "next";
+import { PageHeader } from '@/components/PageHeader';
+import { pageMetadata } from '@/lib/metadata';
+import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Me",
   description: "Learn about Kayla Van Bortel, a passionate writer exploring storytelling through fantasy novels, short fiction, and interactive narratives. Creative Writing student and avid storyteller.",
-  openGraph: {
-    title: "About Kayla Van Bortel | Kayla Writes",
-    description: "Learn about Kayla Van Bortel, a passionate writer exploring storytelling through fantasy novels, short fiction, and interactive narratives. Creative Writing student and avid storyteller.",
-  }
-};
+  path: "/about",
+});
 
 /**
  * About Page Component
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
  * Personal biography page featuring:
  * - Two-column layout with text and image on desktop
  * - Responsive design that stacks on mobile
- * - Optimized profile image with priority loading
+ * - Profile image preloaded for a faster first paint
  * - Dark mode compatible styling
  * 
  * @component
@@ -24,14 +23,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="max-w-4xl mx-auto px-6 py-12">
-      <div className="mb-12 space-y-4">
-        <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-          About Me
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
-          Get to know the person behind the stories.
-        </p>
-      </div>
+      <PageHeader title="About Me" description="Get to know the person behind the stories." />
       <div className="grid md:grid-cols-[2fr_1fr] gap-12">
         <article className="space-y-6">
           <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-justify">
@@ -51,11 +43,11 @@ export default function AboutPage() {
         </article>
         <figure className="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-800">
           <Image
-            src="/kvb-writing/Kayla2023-small.png"
+            src={asset("/Kayla2023.webp")}
             alt="Portrait of Kayla Van Bortel, a writer passionate about storytelling and creative expression"
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
-            priority
+            preload
             className="object-cover"
           />
         </figure>

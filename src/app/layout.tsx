@@ -3,6 +3,8 @@ import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { SkipLink } from "@/components/SkipLink";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from "@/lib/metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,36 +18,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kaylavb.com'),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Kayla Writes | Writer & Storyteller",
-    template: "%s | Kayla Writes"
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "Kayla Van Bortel's writing portfolio and blog. Exploring storytelling through fantasy novels, short fiction, and interactive narratives.",
+  description: DEFAULT_DESCRIPTION,
   keywords: ["writer", "author", "fantasy", "novels", "creative writing", "storytelling", "fiction"],
   creator: "Kayla Van Bortel",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://kaylavb.com",
-    siteName: "Kayla Writes",
-    title: "Kayla Writes | Writer & Storyteller",
-    description: "Kayla Van Bortel's writing portfolio and blog. Exploring storytelling through fantasy novels, short fiction, and interactive narratives.",
-    images: [
-      {
-        url: "/kvb-writing/Kayla2023-small.png",
-        width: 600,
-        height: 900,
-        alt: "Kayla Van Bortel"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Kayla Writes | Writer & Storyteller",
-    description: "Kayla Van Bortel's writing portfolio and blog. Exploring storytelling through fantasy novels, short fiction, and interactive narratives.",
-    images: ["/kvb-writing/Kayla2023-small.png"]
-  },
   robots: {
     index: true,
     follow: true,
@@ -65,7 +45,7 @@ export const metadata: Metadata = {
  * Application-wide layout wrapper featuring:
  * - HTML document structure
  * - Font loading (Geist Sans and Mono)
- * - Meta tags and SEO configuration
+ * - Site-wide metadata defaults (per-page tags come from pageMetadata)
  * - Google Analytics integration
  * - Skip link for accessibility
  * - Header and footer components
@@ -82,10 +62,9 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth">
       <head>
         <meta name="apple-mobile-web-app-title" content="Kayla Writes" />
-        <link rel="canonical" href="https://kaylavb.com" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-6N6DG6XJWC"
@@ -105,8 +84,8 @@ export default function RootLayout({
         <div id="main-content" tabIndex={-1} className="outline-none">
           {children}
         </div>
-        <footer className="mt-auto py-8 text-center text-sm text-gray-500" role="contentinfo">
-          <p>© {new Date().getFullYear()} Kayla Writes. All rights reserved.</p>
+        <footer className="py-8 text-center text-sm text-gray-500" role="contentinfo">
+          <p>© {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
         </footer>
       </body>
     </html>

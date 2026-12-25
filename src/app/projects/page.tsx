@@ -1,15 +1,14 @@
 import { ArrowRight, BookOpen } from 'lucide-react';
-import type { Metadata } from "next";
+import { PageHeader } from '@/components/PageHeader';
+import { outOfNowhere } from '@/data/out-of-nowhere';
+import { pageMetadata } from '@/lib/metadata';
 import { SummaryCard } from '@/components/SummaryCard';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects",
   description: "Explore my current and upcoming writing projects, from fantasy novels to other creative works.",
-  openGraph: {
-    title: "Projects | Kayla Writes",
-    description: "Explore my current and upcoming writing projects, from fantasy novels to other creative works.",
-  }
-};
+  path: "/projects",
+});
 
 /**
  * Projects Landing Page Component
@@ -25,14 +24,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <main className="max-w-6xl mx-auto px-6 py-12">
-      <div className="mb-12 space-y-4">
-        <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-          Projects
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl">
-          Explore my writing projects and view my progress.
-        </p>
-      </div>
+      <PageHeader title="Projects" description="Explore my writing projects and view my progress." />
       
       {/* Current Projects */}
       <section className="mb-16">
@@ -40,12 +32,11 @@ export default function ProjectsPage() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Fantasy Novel Card */}
           <SummaryCard
-            href="/projects/fantasy-novel"
+            href={outOfNowhere.projectPath}
             icon={<BookOpen className="w-6 h-6 text-purple-500" />}
-            title="Out of Nowhere"
-            subtitle="Fantasy Novel"
-            description="A fantasy novel following a young scholar in over her head and a magic academy professor 
-            facing the return of one of his greatest students... turned murderer."
+            title={outOfNowhere.title}
+            subtitle={outOfNowhere.genre}
+            description={outOfNowhere.summary}
             footer={
               <>
                 <div className="flex items-center gap-2">
