@@ -64,7 +64,7 @@ export default function FantasyNovelPage() {
 
         <ProgressSection
           title="Developmental Editing: Phase One"
-          status="In Progress"
+          status="✓ Complete"
           stat={`Chapter ${editingOne.currentChapter} of ${editingOne.totalChapters}`}
           current={editingOne.currentChapter}
           target={editingOne.totalChapters}
