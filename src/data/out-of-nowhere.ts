@@ -25,7 +25,7 @@ export const outOfNowhere = {
   },
 
   developmentalEditingTwo: {
-    currentChapter: 6,
+    currentChapter: 13,
     totalChapters: 75,
     started: "December 2026",
   },
